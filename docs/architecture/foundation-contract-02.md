@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-28
 
-**Status:** Approved F0.3 design; implementation and verification pending.
+**Status:** F0.3 completed and accepted.
 
 ## 1. Purpose and authority
 
@@ -48,34 +48,34 @@ blank lines between sections, UTF-8, LF and a final newline.
 
 ## 4. Conditional version matrix
 
-The following are approved initial targets, not verified installed versions.
-The source links identify official release lookup locations for I1; they have
-not been reopened in this documentation turn. Earlier D7 review was reported
-on 2026-11-28; exact release evidence, support declarations, advisory results,
-artifact availability and actual resolved versions must be recorded by I1/I3.
+The following approved targets resolved to the listed versions in I3-R1.
+Version-specific PyPI release metadata was checked on 2026-11-28; each
+release existed, was not yanked and declared Python requirements permitting
+3.14. Links below identify the exact releases. This is not a compatibility
+guarantee.
 
-| Runtime package         | Target    | Constraint          | Official source                                           |
-| ----------------------- | --------- | ------------------- | --------------------------------------------------------- |
-| django                  | 6.1.3     | `>=6.1.3,<6.2`      | [PyPI](https://pypi.org/project/Django/)                  |
-| django-environ          | 0.14.0    | `>=0.14.0,<0.15`    | [PyPI](https://pypi.org/project/django-environ/)          |
-| django-rq               | 4.2.0     | `>=4.2.0,<5`        | [PyPI](https://pypi.org/project/django-rq/)               |
-| djangorestframework     | 3.18.3    | `>=3.18.3,<3.19`    | [PyPI](https://pypi.org/project/djangorestframework/)     |
-| drf-spectacular         | 0.30.0    | `>=0.30.0,<0.31`    | [PyPI](https://pypi.org/project/drf-spectacular/)         |
-| drf-spectacular-sidecar | 2026.10.1 | `>=2026.10.1,<2027` | [PyPI](https://pypi.org/project/drf-spectacular-sidecar/) |
-| psycopg[binary]         | 3.3.9     | `>=3.3.9,<4`        | [PyPI](https://pypi.org/project/psycopg/)                 |
-| redis                   | 8.2.0     | `>=8.2.0,<9`        | [PyPI](https://pypi.org/project/redis/)                   |
+| Runtime package         | Resolved  | Constraint          | Official source                                                     |
+| ----------------------- | --------- | ------------------- | ------------------------------------------------------------------- |
+| django                  | 6.1.3     | `>=6.1.3,<6.2`      | [PyPI](https://pypi.org/project/Django/6.1.3/)                      |
+| django-environ          | 0.14.0    | `>=0.14.0,<0.15`    | [PyPI](https://pypi.org/project/django-environ/0.14.0/)             |
+| django-rq               | 4.2.0     | `>=4.2.0,<5`        | [PyPI](https://pypi.org/project/django-rq/4.2.0/)                   |
+| djangorestframework     | 3.18.3    | `>=3.18.3,<3.19`    | [PyPI](https://pypi.org/project/djangorestframework/3.18.3/)        |
+| drf-spectacular         | 0.30.0    | `>=0.30.0,<0.31`    | [PyPI](https://pypi.org/project/drf-spectacular/0.30.0/)            |
+| drf-spectacular-sidecar | 2026.10.1 | `>=2026.10.1,<2027` | [PyPI](https://pypi.org/project/drf-spectacular-sidecar/2026.10.1/) |
+| psycopg[binary]         | 3.3.9     | `>=3.3.9,<4`        | [PyPI](https://pypi.org/project/psycopg/3.3.9/)                     |
+| redis                   | 8.2.0     | `>=8.2.0,<9`        | [PyPI](https://pypi.org/project/redis/8.2.0/)                       |
 
-| Development package | Target | Constraint       | Official source                                 |
-| ------------------- | ------ | ---------------- | ----------------------------------------------- |
-| pre-commit          | 4.7.0  | `>=4.7.0,<5`     | [PyPI](https://pypi.org/project/pre-commit/)    |
-| pytest              | 9.2.0  | `>=9.2.0,<10`    | [PyPI](https://pypi.org/project/pytest/)        |
-| pytest-cov          | 7.1.0  | `>=7.1.0,<8`     | [PyPI](https://pypi.org/project/pytest-cov/)    |
-| pytest-django       | 4.14.0 | `>=4.14.0,<5`    | [PyPI](https://pypi.org/project/pytest-django/) |
-| ruff                | 0.17.6 | `>=0.17.6,<0.18` | [PyPI](https://pypi.org/project/ruff/)          |
+| Development package | Resolved | Constraint       | Official source                                        |
+| ------------------- | -------- | ---------------- | ------------------------------------------------------ |
+| pre-commit          | 4.7.0    | `>=4.7.0,<5`     | [PyPI](https://pypi.org/project/pre-commit/4.7.0/)     |
+| pytest              | 9.2.0    | `>=9.2.0,<10`    | [PyPI](https://pypi.org/project/pytest/9.2.0/)         |
+| pytest-cov          | 7.1.0    | `>=7.1.0,<8`     | [PyPI](https://pypi.org/project/pytest-cov/7.1.0/)     |
+| pytest-django       | 4.14.0   | `>=4.14.0,<5`    | [PyPI](https://pypi.org/project/pytest-django/4.14.0/) |
+| ruff                | 0.17.6   | `>=0.17.6,<0.18` | [PyPI](https://pypi.org/project/ruff/0.17.6/)          |
 
-Toolchain sources: [Python releases](https://www.python.org/downloads/),
+Toolchain sources verified 2026-11-28: [Python 3.14.10](https://www.python.org/downloads/release/python-31410/),
 [Django releases and support](https://www.djangoproject.com/download/),
-[uv releases](https://github.com/astral-sh/uv/releases).
+[uv 0.13.10](https://github.com/astral-sh/uv/releases/tag/0.13.10).
 Infrastructure candidates remain PostgreSQL 18.7 and Redis server 8.10.3;
 verify image tags and platform artifacts in F0.4. Redis client and server
 versions are independent. Consider Django 6.2 LTS after release, not automatically.
@@ -102,27 +102,67 @@ Pillow, django-filter and AI SDKs until justified; no Celery.
 
 ## 5. Compatibility and evidence
 
-D7 reported explicit Python 3.14/Django 6.1 and DRF 3.18 compatibility, but
-missing explicit Django 6.1 declarations for django-environ and pytest-django,
-and missing Django 6.1/DRF 3.18 declarations for drf-spectacular. These are
-reported findings to revalidate, not confirmed incompatibilities. Recheck all
-13 releases, Python requirements, Django/DRF support, yanked status, security
-advisories, uv capabilities and platform artifacts. Record source URLs, date,
-observed metadata, limitations and actual resolved versions (I3). Do not
-silently downgrade, replace, remove or widen requirements. Stop on conflicts
-and request a decision; report newer resolutions within approved ranges for
-review. No permanent exact direct pins merely to force initial resolution.
+I1 and I1-R1 found missing explicit Django 6.1 declarations for
+`django-environ`, `django-rq`, `pytest-django` and the sidecar, and missing
+Django 6.1 and DRF 3.18 declarations for `drf-spectacular`. These are not
+confirmed incompatibilities. Practical checks remain assigned to F0.5–F0.7.
+
+I3-R1 provisioned managed Python 3.14.10 on Windows x64 and installed both
+locked profiles in separate temporary environments. The lock contained 44
+entries including the virtual project; Windows development and production
+selected 43 and 24 external packages respectively, including 13 direct
+requirements. These platform-specific counts are observations, not guarantees.
+All direct versions matched this matrix. `uv pip check` passed for both
+profiles; psycopg selected its binary implementation in both. Applicable
+imports and Ruff, pytest and pre-commit executable smoke checks passed.
+`django-rq` requires Django settings, so its configured import remains F0.5.
+A disposable mismatched uv requirement was rejected. Lock consistency and
+preservation passed, with SHA-256
+`289416e93cc05863b87f09f50d428910eead598f47e603408dd1da4a8a83eceb`.
+
+### Implementation review conclusions
+
+The human-approved I3 review conclusions are separate from architectural
+decisions: R1 accepts the generated lockfile; R2 retains uv 0.13.10 with the
+advisory discrepancy documented; R3 adopts native auditing with its
+limitations and mandatory security exception enforcement before CI acceptance;
+R4 accepts temporary verification environments, with host `.venv` optional.
+No architectural decision or cumulative count changes.
+
+### uv advisory and audit evidence
+
+I1-R1 on 2026-11-29 found that upstream fix commit `ac154af` is included in
+uv 0.13.10, supported by the [release notes](https://github.com/astral-sh/uv/releases/tag/0.13.10)
+and [upstream comparison](https://api.github.com/repos/astral-sh/uv/compare/ac154af...0.13.10).
+The [GHSA-vjvj-3m3f-fgmm advisory](https://github.com/astral-sh/uv/security/advisories/GHSA-vjvj-3m3f-fgmm)
+says 0.13.10 addresses the issue, but its structured patched-version field
+says `>0.13.10`. Recheck this discrepancy during security review. Package
+audits do not independently establish the security of the uv executable.
+No suppression or exception is introduced.
+
+I3-R1 native locked JSON audits returned zero findings for the 43-package
+Windows development and 24-package production selections. Audit service
+failure and offline mode returned nonzero. Native audit covers selected direct
+and transitive dependencies, groups and extras, and can report identifiers and
+available fixes; no finding was available to exercise that output. Audit and
+its JSON schema are experimental. Other platform selections remain unverified.
+A successful zero-finding audit is not proof of absence of vulnerabilities.
+Exception approval, documentation and expiry enforcement is required before
+F0.8 acceptance and is not yet implemented.
 
 ## 6. Lockfile and commands
 
 Maintain one committed uv-generated `uv.lock` for both profiles; never edit
-manually. Use exact synchronization and locked execution by default. Frozen
+manually. Use exact synchronization and locked execution by default.
+`uv sync --locked` is exact by default; `uv run --locked` synchronizes inexactly by default.
+Use `uv run --locked --exact` to enforce exactness during execution, or sync
+exactly beforehand and avoid subsequent environment mutation. Frozen
 mode requires justification and an independent consistency check. Do not
 routinely use pip or uv pip install to mutate project environments; isolate
 experiments. Production startup executes installed binaries without resolving
 or downloading dependencies. Platform markers may yield different artifacts.
 
-| Operation             | Approved command (verify in I1/I3)    |
+| Operation             | Approved command                      |
 | --------------------- | ------------------------------------- |
 | Generate/reconcile    | `uv lock`                             |
 | Consistency           | `uv lock --check`                     |
@@ -146,10 +186,9 @@ exposure and application impact. Targets: critical immediate assessment and
 mitigation as soon as possible; high within 7 days; medium within 30 days;
 low next scheduled review. Active exploitation may override severity.
 
-Prefer native uv auditing only if verified adequate for direct/transitive,
-runtime/dev dependencies, known vulnerabilities, fixes, machine-readable output
-and CI failure behavior. Otherwise request approval for pip-audit or another
-solution. Audit every applicable CI run; block unapproved vulnerabilities.
+Use native uv auditing with the limitations above and the operational process
+in the [dependency-management guide](../development/dependency-management.md).
+Audit every applicable CI run; block unapproved vulnerabilities.
 Exceptions require explicit approval, identifier, package/version, risk,
 reason, mitigation and expiration/review date; expired exceptions fail.
 
@@ -175,16 +214,18 @@ changes); fast-forward integration at F0.9. I1 requires no commit.
 
 ## 9. Acceptance checklist
 
-- [ ] Exact Python and uv pins enforced; valid metadata, groups and constraints.
-- [ ] One generated lockfile; consistency passes; deviations reviewed; no unauthorized overrides.
-- [ ] Locked development and production installations succeed on required verification platform.
-- [ ] Development tools absent from production profile; applicable import and executable smoke checks pass.
-- [ ] Routine locked commands leave lockfile unchanged.
-- [ ] Release metadata, security advisories and auditing strategy verified.
-- [ ] Compatibility gaps documented; no unresolved blocking conflicts or unapproved vulnerabilities.
-- [ ] Registers 04/05 and this contract complete; README and docs index consistent.
-- [ ] `docs/development/dependency-management.md` complete with prerequisites, setup, profiles, commands, updates, verification, security and troubleshooting.
-- [ ] No tracked virtual environments, secrets or unrelated changes.
+- [x] Exact Python and uv pins enforced; valid metadata, groups and constraints.
+- [x] One generated lockfile; consistency passes; deviations reviewed; no unauthorized overrides.
+- [x] Locked development and production installations succeed on required verification platform.
+- [x] Development tools absent from production profile; applicable import and executable smoke checks pass.
+- [x] Routine locked commands leave lockfile unchanged.
+- [x] Release metadata, security advisories and auditing strategy verified.
+- [x] Compatibility gaps documented; no unresolved blocking conflicts or unapproved vulnerabilities.
+- [x] Registers 04/05 and this contract complete; README and docs index consistent.
+- [x] Dependency-management guide complete with prerequisites, setup, profiles, commands, updates, verification, security and troubleshooting.
+- [x] No tracked virtual environments or unrelated changes were found; a basic
+  tracked-file secret-pattern scan found no matches. This is not comprehensive
+  secret detection.
 
 Resolution/install failures, inconsistent lockfile, unauthorized dependency
 changes and unapproved known vulnerabilities are blocking. Missing upstream

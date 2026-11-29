@@ -5,11 +5,17 @@ documents record the approved design and its implementation requirements;
 development documents describe the sequence of work.
 
 - [Decision Register 01](architecture/decisions-01.md),
-  [02](architecture/decisions-02.md), and
-  [03](architecture/decisions-03.md) record accepted architectural
+  [02](architecture/decisions-02.md),
+  [03](architecture/decisions-03.md),
+  [04](architecture/decisions-04.md), and
+  [05](architecture/decisions-05.md) record accepted architectural
   decisions and their rationale.
 - [Foundation Contract 01](architecture/foundation-contract-01.md) defines
   actionable implementation requirements based on those decisions.
+- [Foundation Contract 02](architecture/foundation-contract-02.md) records
+  the F0.3 dependency foundation and evidence.
+- [Dependency management](development/dependency-management.md) describes
+  operational setup, maintenance and security.
 - [Engineering instructions](../AGENTS.md) define engineering and AI
   collaboration instructions.
 - [F0 roadmap](development/f0-roadmap.md) defines approved implementation
@@ -25,6 +31,6 @@ report the conflict and request human clarification before acting.
 
 ## Foundation status
 
-F0.1 design is approved. F0.2 is completed and accepted. F0.3 is the
-next milestone, and F0.4 through F0.9 are pending. Historical status
-statements in the original documents reflect when they were written.
+F0.1 design is approved, and F0.2 and F0.3 are completed and accepted.
+F0.4 is next and not started; F0.4–F0.9
+are pending. Historical status statements reflect when they were written.

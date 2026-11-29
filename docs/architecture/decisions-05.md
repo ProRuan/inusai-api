@@ -5,7 +5,7 @@
 **Status:** Accepted design (44 decisions; 192 cumulative).
 
 Companion to [Register 04](decisions-04.md). Together they contain all 75
-F0.3 decisions. Implementation and verification remain pending.
+F0.3 decisions. F0.3 is completed and accepted.
 
 ## F0.3-D6 — Development dependencies
 
@@ -80,4 +80,5 @@ F0.3 decisions. Implementation and verification remain pending.
 
 See [Foundation Contract 02](foundation-contract-02.md) for the exact version
 matrix, operational policies, evidence requirements and acceptance gates.
-No dependency resolution, installation or integration checks have been executed.
+I3-R1 verified resolution and isolated Windows installations; integration
+checks remain deferred by milestone. F0.3 is completed and accepted.

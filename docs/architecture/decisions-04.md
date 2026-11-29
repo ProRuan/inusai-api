@@ -87,7 +87,8 @@ Python dependencies. Knox remains selected but deferred to the Users domain.
 F0.3-D6–D10 are finalized in [Decision Register 05](decisions-05.md).
 [Foundation Contract 02](foundation-contract-02.md) consolidates both registers.
 The later D7 decisions supersede the earlier Django 6.0.10 candidate with
-Django 6.1.3, conditionally. Python 3.14.10 and uv 0.13.10 are selected targets.
-All 75 F0.3 decisions are accepted (192 cumulative). Implementation, release
-revalidation, security review, artifact checks, resolution and installation
-remain pending. No operational compatibility is asserted.
+Django 6.1.3, conditionally. Python 3.14.10 and uv 0.13.10 were verified for
+the Windows implementation.
+All 75 F0.3 decisions remain accepted (192 cumulative). F0.3 is completed and
+accepted; platform and integration checks remain deferred as
+recorded in the contract.

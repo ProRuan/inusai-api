@@ -43,7 +43,8 @@
 
 - Use uv with package-specific bounded dependency ranges, one committed
   `uv.lock` and locked installations. Add dependencies only for justified
-  requirements.
+  requirements. Follow the
+  [dependency guide](docs/development/dependency-management.md).
 - Use Docker-first development with four Compose services: `api`, `worker`,
   `db` and `redis`. API and worker share an application image. Run
   application containers as non-root users and keep their Python environment
@@ -97,9 +98,12 @@
 - Before implementation, inspect the relevant authoritative documents:
   the [documentation index](docs/index.md), decision registers
   [01](docs/architecture/decisions-01.md),
-  [02](docs/architecture/decisions-02.md), and
-  [03](docs/architecture/decisions-03.md), the
-  [foundation contract](docs/architecture/foundation-contract-01.md),
+  [02](docs/architecture/decisions-02.md),
+  [03](docs/architecture/decisions-03.md),
+  [04](docs/architecture/decisions-04.md), and
+  [05](docs/architecture/decisions-05.md), foundation contracts
+  [01](docs/architecture/foundation-contract-01.md) and
+  [02](docs/architecture/foundation-contract-02.md),
   and the [F0 roadmap](docs/development/f0-roadmap.md).
 - Follow Explore → Decide → Define → Implement → Review → Verify → Learn →
   Commit. Keep architectural decisions human-led and milestones small and
