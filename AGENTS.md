@@ -100,14 +100,36 @@
   [01](docs/architecture/decisions-01.md),
   [02](docs/architecture/decisions-02.md),
   [03](docs/architecture/decisions-03.md),
-  [04](docs/architecture/decisions-04.md), and
-  [05](docs/architecture/decisions-05.md), foundation contracts
-  [01](docs/architecture/foundation-contract-01.md) and
+  [04](docs/architecture/decisions-04.md),
+  [05](docs/architecture/decisions-05.md),
+  [06](docs/architecture/decisions-06.md),
+  [07](docs/architecture/decisions-07.md), and
+  [08](docs/architecture/decisions-08.md), foundation contracts
+  [01](docs/architecture/foundation-contract-01.md),
   [02](docs/architecture/foundation-contract-02.md),
-  and the [F0 roadmap](docs/development/f0-roadmap.md).
+  and [03](docs/architecture/foundation-contract-03.md), and the
+  [F0 roadmap](docs/development/f0-roadmap.md). For Docker infrastructure,
+  also consult the [F0.4 implementation plan](docs/development/f0.4-implementation-plan.md).
 - Follow Explore → Decide → Define → Implement → Review → Verify → Learn →
   Commit. Keep architectural decisions human-led and milestones small and
   explicitly scoped.
+- For every scoped implementation task and revision, write a concise
+  Markdown report to `private/codex/<milestone>/<task>-response.md`.
+  Use lowercase identifiers, for example `f0.4-i2-response.md`. Preserve
+  existing prompts and reports. If the target exists, report the collision
+  and ask for guidance instead of replacing it.
+- Record the date, task, branch, baseline commit, status, implementation,
+  changed files, verification commands and outcomes, relevant architecture
+  and security compliance, assumptions, deviations, blockers, deferred
+  work, Git status and acceptance recommendation. Distinguish passed,
+  failed, blocked, deferred and unexecuted checks. Include meaningful
+  evidence, not full transcripts, repeated updates or unnecessary raw
+  logs. Redact secrets and credentials.
+- Keep private records Git-ignored and exclude them from Docker build
+  contexts when those contexts are implemented. Keep authoritative
+  decisions and durable evidence in approved tracked documentation.
+  Provide a short chat summary and the exact report path, then stop for
+  human review.
 - Use `main` as the permanent integration branch, lightweight purpose-based
   feature branches, Conventional Commits and fast-forward-only integration.
   Once CI is operational, verify locally and remotely before integration.

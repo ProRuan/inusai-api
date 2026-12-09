@@ -10,9 +10,10 @@ platform and its learners.
 
 Inusai 2.0 is in the project foundation stage. The initial architecture and
 foundation contract have been approved, and repository initialization is
-complete. F0.3 is completed and accepted. F0.4 Docker
-infrastructure is next and not started; application implementation remains
-planned.
+complete. F0.3 is completed and accepted. The F0.4 Docker infrastructure
+design is accepted; infrastructure implementation remains pending.
+I1 documentation is closed; controlled local implementation awaits review.
+Application implementation remains planned.
 
 ## Engineering philosophy
 

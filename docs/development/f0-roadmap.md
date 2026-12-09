@@ -1,11 +1,12 @@
 # Inusai API 2.0 — F0 Roadmap
 
-**Date:** 2026-11-26
+**Date:** 2026-12-09
 
 **Status:** F0.3 completed and accepted;
-F0.4 is next and not started; F0.5–F0.9 are pending.
+F0.4 architecture accepted, infrastructure implementation pending;
+F0.5–F0.9 pending.
 
-Authority: Decision Registers 01–05 and Foundation Contracts 01–02.
+Authority: Decision Registers 01–08 and Foundation Contracts 01–03.
 Milestones are sequential checkpoints, not software release versions. No
 implementation or Codex prompts are included.
 
@@ -14,7 +15,7 @@ implementation or Codex prompts are included.
 | F0.1      | Foundation contract and compatibility    | Design approved     |
 | F0.2      | Repository and engineering documentation | Completed           |
 | F0.3      | Python and dependencies                  | Completed, accepted |
-| F0.4      | Docker infrastructure                    | Next, not started   |
+| F0.4      | Docker infrastructure                    | Design accepted; implementation pending |
 | F0.5      | Django settings and minimal identity     | Pending             |
 | F0.6      | Quality engineering                      | Pending             |
 | F0.7      | Common HTTP infrastructure               | Pending             |
@@ -46,6 +47,16 @@ See the [contract](../architecture/foundation-contract-02.md) and
 [dependency guide](dependency-management.md) for evidence and operations.
 
 ## F0.4 — Docker development infrastructure
+
+The design is accepted. See
+[Foundation Contract 03](../architecture/foundation-contract-03.md)
+for requirements and the [implementation plan](f0.4-implementation-plan.md)
+for sequencing, starting with documentation and prerequisite verification.
+I1 documentation is closed. After human review of the
+[I1 prerequisite evidence](f0.4-i1-prerequisites.md), I2–I4 may proceed
+for controlled local development with synthetic data and no public
+exposure. Scanner readiness and comprehensive scanning are mandatory
+in I5 before I6 acceptance.
 
 Verify official image tags, build shared non-root app image, configure
 compose.dev.yml with api/worker/db/redis, /app bind mount, /opt/venv, volumes,

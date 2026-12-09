@@ -7,7 +7,7 @@
 ## Purpose and prerequisites
 
 Docker is the authoritative application runtime; host tooling is optional.
-Use Python 3.14.10 and uv 0.13.10. Direct dependencies are declared in
+Use Python 3.14.10 and uv 0.13.11. Direct dependencies are declared in
 `pyproject.toml`; uv resolves their transitive dependencies in the shared
 `uv.lock`. See [Foundation Contract 02](../architecture/foundation-contract-02.md)
 for constraints, evidence and deferred verification.
@@ -15,11 +15,11 @@ for constraints, evidence and deferred verification.
 ## uv installation
 
 Use the [official Astral standalone installation instructions](https://docs.astral.sh/uv/getting-started/installation/)
-and the [version-specific 0.13.10 release](https://github.com/astral-sh/uv/releases/tag/0.13.10).
+and the [version-specific 0.13.11 release](https://github.com/astral-sh/uv/releases/tag/0.13.11).
 On PowerShell, the version-specific installer is:
 
 ```powershell
-irm https://astral.sh/uv/0.13.10/install.ps1 | iex
+irm https://astral.sh/uv/0.13.11/install.ps1 | iex
 ```
 
 If execution policy prevents scripts, download the appropriate standalone
@@ -130,7 +130,7 @@ they are not implemented yet. No exception or suppression is established here.
 ## Troubleshooting
 
 - Missing uv: install the approved version or invoke its selected executable
-  directly. Check `uv --version`; use 0.13.10 when the requirement rejects it.
+  directly. Check `uv --version`; use 0.13.11 when the requirement rejects it.
 - Missing interpreter: run `uv python install 3.14.10` with network access,
   then check `uv python find 3.14.10`.
 - PowerShell blocks the installer: use the manual release archive above.

@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-28
 
-**Status:** F0.3 completed and accepted.
+**Status:** F0.3 completed and accepted; uv pin amended by F0.4-C3-B.
 
 ## 1. Purpose and authority
 
@@ -23,10 +23,13 @@ CI. Docker is authoritative; optional host tooling uses `.venv`, while the
 container uses `/opt/venv` outside the `/app` bind mount. Never share or track
 virtual environments.
 
-Pin uv 0.13.10 across environments using `[tool.uv] required-version` with an
+Pin uv 0.13.11 across environments using `[tool.uv] required-version` with an
 exact version requirement. Use the official Astral standalone installer locally
 and copy executables from a pinned official Astral image in F0.4. uv is not an
 application dependency. Review uv updates separately from package upgrades.
+
+The [F0.4-C3-B amendment](../development/f0.4-i1-prerequisites.md#c3--uv-patch-amendment)
+supersedes the original uv 0.13.10 requirement without changing the lock.
 
 ## 3. Project configuration
 
@@ -129,14 +132,15 @@ limitations and mandatory security exception enforcement before CI acceptance;
 R4 accepts temporary verification environments, with host `.venv` optional.
 No architectural decision or cumulative count changes.
 
-### uv advisory and audit evidence
+### Historical uv 0.13.10 advisory and audit evidence
 
-I1-R1 on 2026-11-29 found that upstream fix commit `ac154af` is included in
+The original F0.3 acceptance used uv 0.13.10. F0.3-I1-R1 on 2026-11-29
+found that upstream fix commit `ac154af` is included in
 uv 0.13.10, supported by the [release notes](https://github.com/astral-sh/uv/releases/tag/0.13.10)
 and [upstream comparison](https://api.github.com/repos/astral-sh/uv/compare/ac154af...0.13.10).
 The [GHSA-vjvj-3m3f-fgmm advisory](https://github.com/astral-sh/uv/security/advisories/GHSA-vjvj-3m3f-fgmm)
 says 0.13.10 addresses the issue, but its structured patched-version field
-says `>0.13.10`. Recheck this discrepancy during security review. Package
+says `>0.13.10`. This remains part of the historical record. Package
 audits do not independently establish the security of the uv executable.
 No suppression or exception is introduced.
 
@@ -149,6 +153,21 @@ its JSON schema are experimental. Other platform selections remain unverified.
 A successful zero-finding audit is not proof of absence of vulnerabilities.
 Exception approval, documentation and expiry enforcement is required before
 F0.8 acceptance and is not yet implemented.
+
+### F0.4-C3-B uv 0.13.11 verification
+
+F0.4-I1-R2 verified the amended pin on 2026-12-09. The
+[Astral release](https://github.com/astral-sh/uv/releases/tag/0.13.11)
+satisfies the [structured patched range](https://api.github.com/repos/astral-sh/uv/security-advisories/GHSA-vjvj-3m3f-fgmm),
+and the [tag comparison](https://api.github.com/repos/astral-sh/uv/compare/ac154af...0.13.11)
+includes the fix. The Windows AMD64 archive matched its published hash,
+the executable passed Authenticode validation, and both Windows locked
+profiles passed the package checks and native audits. The repository
+lock check passed without changing the lock bytes. See the
+[R2 verification record](../development/f0.4-i1-prerequisites.md#c3--uv-patch-amendment)
+for exact image digests, provenance limits and results. The amendment
+does not replace the original F0.3 acceptance or validate Linux runtime
+behavior. Package audits still do not verify the uv executable.
 
 ## 6. Lockfile and commands
 
