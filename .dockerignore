@@ -1,0 +1,8 @@
+# Build inputs only; application source is bind-mounted for development.
+**
+!/.dockerignore
+!/docker/django/Dockerfile
+!/.python-version
+!/pyproject.toml
+!/uv.lock
+!/README.md

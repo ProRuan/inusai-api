@@ -29,6 +29,8 @@ development documents describe the sequence of work.
   defines Docker infrastructure milestones and acceptance gates.
 - [F0.4 prerequisite evidence](development/f0.4-i1-prerequisites.md)
   records image identity checks, accepted amendments and the I5 scanner gate.
+- [F0.4-I2 verification](development/f0.4-i2-verification.md) records
+  application image checks and the dependency fingerprint format.
 - [Vision](vision.md) describes long-term product direction, not a binding
   feature contract.
 - [README](../README.md) and this index provide orientation and navigation.
@@ -41,7 +43,7 @@ report the conflict and request human clarification before acting.
 ## Foundation status
 
 F0.1 design is approved, and F0.2 and F0.3 are completed and accepted.
-F0.4 architecture is accepted; infrastructure implementation is pending.
-I1 documentation is closed; controlled local I2 work awaits human review.
+F0.4 architecture is accepted. I1 documentation is closed; the I2
+application image foundation is implemented and awaits human review.
 F0.5–F0.9 are pending. Historical status statements reflect when they
 were written.

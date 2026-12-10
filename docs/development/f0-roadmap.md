@@ -3,7 +3,7 @@
 **Date:** 2026-12-09
 
 **Status:** F0.3 completed and accepted;
-F0.4 architecture accepted, infrastructure implementation pending;
+F0.4 architecture accepted, infrastructure implementation in progress;
 F0.5–F0.9 pending.
 
 Authority: Decision Registers 01–08 and Foundation Contracts 01–03.
@@ -15,7 +15,7 @@ implementation or Codex prompts are included.
 | F0.1      | Foundation contract and compatibility    | Design approved     |
 | F0.2      | Repository and engineering documentation | Completed           |
 | F0.3      | Python and dependencies                  | Completed, accepted |
-| F0.4      | Docker infrastructure                    | Design accepted; implementation pending |
+| F0.4      | Docker infrastructure                    | I2 implemented; awaiting review |
 | F0.5      | Django settings and minimal identity     | Pending             |
 | F0.6      | Quality engineering                      | Pending             |
 | F0.7      | Common HTTP infrastructure               | Pending             |
@@ -57,6 +57,9 @@ I1 documentation is closed. After human review of the
 for controlled local development with synthetic data and no public
 exposure. Scanner readiness and comprehensive scanning are mandatory
 in I5 before I6 acceptance.
+
+The I2 application image foundation is implemented. See
+[I2 verification evidence](f0.4-i2-verification.md) for the review status.
 
 Verify official image tags, build shared non-root app image, configure
 compose.dev.yml with api/worker/db/redis, /app bind mount, /opt/venv, volumes,
