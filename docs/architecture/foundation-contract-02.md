@@ -2,7 +2,8 @@
 
 **Date:** 2026-11-28
 
-**Status:** F0.3 completed and accepted; uv pin amended by F0.4-C3-B.
+**Status:** F0.3 completed and accepted; uv pin amended by F0.4-C3-B and
+Django constraint and lock amended by F0.4-C8-B.
 
 ## 1. Purpose and authority
 
@@ -13,6 +14,11 @@ F0.3 decisions in [Register 04](decisions-04.md) and
 [F0 roadmap](../development/f0-roadmap.md). Earlier requirements remain valid
 unless explicitly revised. D7 supersedes the Django 6.0.10 candidate with
 Django 6.1.3, conditionally. Total accepted decisions: 192.
+
+The original F0.3 resolution is historical. The active Django constraint
+is `>=6.1.4,<6.2`, locked to 6.1.4 under the approved F0.4-C8-B patch
+remediation. See [F0.4-I3-R1 evidence](../development/f0.4-i3-verification.md#c8-b--django-remediation)
+for the replacement lock hash and verification.
 
 ## 2. Python and uv
 
@@ -51,7 +57,7 @@ blank lines between sections, UTF-8, LF and a final newline.
 
 ## 4. Conditional version matrix
 
-The following approved targets resolved to the listed versions in I3-R1.
+The following matrix records the original F0.3-I3-R1 resolution.
 Version-specific PyPI release metadata was checked on 2026-11-28; each
 release existed, was not yanked and declared Python requirements permitting
 3.14. Links below identify the exact releases. This is not a compatibility
@@ -105,12 +111,12 @@ Pillow, django-filter and AI SDKs until justified; no Celery.
 
 ## 5. Compatibility and evidence
 
-I1 and I1-R1 found missing explicit Django 6.1 declarations for
+F0.3-I1 and F0.3-I1-R1 found missing explicit Django 6.1 declarations for
 `django-environ`, `django-rq`, `pytest-django` and the sidecar, and missing
 Django 6.1 and DRF 3.18 declarations for `drf-spectacular`. These are not
 confirmed incompatibilities. Practical checks remain assigned to F0.5–F0.7.
 
-I3-R1 provisioned managed Python 3.14.10 on Windows x64 and installed both
+F0.3-I3-R1 provisioned managed Python 3.14.10 on Windows x64 and installed both
 locked profiles in separate temporary environments. The lock contained 44
 entries including the virtual project; Windows development and production
 selected 43 and 24 external packages respectively, including 13 direct
@@ -125,7 +131,7 @@ preservation passed, with SHA-256
 
 ### Implementation review conclusions
 
-The human-approved I3 review conclusions are separate from architectural
+The human-approved F0.3-I3 review conclusions are separate from architectural
 decisions: R1 accepts the generated lockfile; R2 retains uv 0.13.10 with the
 advisory discrepancy documented; R3 adopts native auditing with its
 limitations and mandatory security exception enforcement before CI acceptance;
@@ -144,12 +150,12 @@ says `>0.13.10`. This remains part of the historical record. Package
 audits do not independently establish the security of the uv executable.
 No suppression or exception is introduced.
 
-I3-R1 native locked JSON audits returned zero findings for the 43-package
+F0.3-I3-R1 native locked JSON audits returned zero findings for the 43-package
 Windows development and 24-package production selections. Audit service
 failure and offline mode returned nonzero. Native audit covers selected direct
 and transitive dependencies, groups and extras, and can report identifiers and
 available fixes; no finding was available to exercise that output. Audit and
-its JSON schema are experimental. Other platform selections remain unverified.
+its JSON schema are experimental. That run did not verify Linux selections.
 A successful zero-finding audit is not proof of absence of vulnerabilities.
 Exception approval, documentation and expiry enforcement is required before
 F0.8 acceptance and is not yet implemented.
@@ -165,9 +171,19 @@ the executable passed Authenticode validation, and both Windows locked
 profiles passed the package checks and native audits. The repository
 lock check passed without changing the lock bytes. See the
 [R2 verification record](../development/f0.4-i1-prerequisites.md#c3--uv-patch-amendment)
-for exact image digests, provenance limits and results. The amendment
-does not replace the original F0.3 acceptance or validate Linux runtime
-behavior. Package audits still do not verify the uv executable.
+for exact image digests, provenance limits and results. Those Windows checks
+did not replace the original F0.3 acceptance or verify Linux execution.
+Package audits still do not verify the uv executable.
+
+### Linux AMD64 verification
+
+[F0.4-I2](../development/f0.4-i2-verification.md) verified both locked
+image profiles with uv 0.13.11 on Linux AMD64 against the original lock.
+[F0.4-I3-R1](../development/f0.4-i3-verification.md#i3-r1--approved-remediation-and-verification)
+reverified both profiles and audits after the C8-B Django update. The
+active lock SHA-256 is
+`8afc003c09e24575c3aee4fd3cd8c7674d786bc17ea2e1037a2fda0868b165e8`.
+ARM64 image metadata was verified; ARM64 execution remains unverified.
 
 ## 6. Lockfile and commands
 

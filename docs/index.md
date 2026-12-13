@@ -31,6 +31,8 @@ development documents describe the sequence of work.
   records image identity checks, accepted amendments and the I5 scanner gate.
 - [F0.4-I2 verification](development/f0.4-i2-verification.md) records
   application image checks and the dependency fingerprint format.
+- [F0.4-I3 verification](development/f0.4-i3-verification.md) records
+  Compose infrastructure checks, I3-R1 remediation and I3-R2 review evidence.
 - [Vision](vision.md) describes long-term product direction, not a binding
   feature contract.
 - [README](../README.md) and this index provide orientation and navigation.
@@ -43,7 +45,8 @@ report the conflict and request human clarification before acting.
 ## Foundation status
 
 F0.1 design is approved, and F0.2 and F0.3 are completed and accepted.
-F0.4 architecture is accepted. I1 documentation is closed; the I2
-application image foundation is implemented and awaits human review.
+F0.4 architecture is accepted. I1 documentation is closed and I2 is
+accepted. I3-R1 technical implementation is accepted; I3-R2 documentation
+awaits human review.
 F0.5–F0.9 are pending. Historical status statements reflect when they
 were written.

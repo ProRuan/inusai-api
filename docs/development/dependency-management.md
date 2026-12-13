@@ -39,11 +39,16 @@ The committed `.python-version` selects that exact patch; the project supports
 `>=3.14,<3.15`. The range does not replace the exact environment pin.
 Docker and CI must align with the pin; Docker disables automatic downloads.
 
-A host `.venv` is optional. The planned container environment is `/opt/venv`,
-outside the source bind mount. Temporary isolated environments can verify
-profiles without changing a host environment; earlier I3-R1 temporary paths
-are not prerequisites. Keep environments separate and excluded from Git.
-Docker and CI workflows remain planned until their milestones are verified.
+A host `.venv` is optional. F0.3-I3-R1 verified both profiles in separate
+temporary Windows environments; those paths are not prerequisites.
+Keep environments separate and excluded from Git.
+
+The verified container environment is `/opt/venv`, outside the `/app`
+source bind mount. [F0.4-I2](f0.4-i2-verification.md) verified the image
+profiles; [F0.4-I3/R1](f0.4-i3-verification.md) verified the Compose
+infrastructure and rechecked the images on Linux AMD64. I4 still owns the
+developer workflow, I5 the mandatory scanner gate, F0.5 configured Django
+and RQ startup, and F0.8 CI.
 
 ## Installation profiles
 
@@ -88,6 +93,10 @@ explicitly reviewed bulk upgrade. Review all direct and transitive lockfile
 changes, release information, security and applicable checks before an
 authorized commit. Never edit `uv.lock` manually: uv generates its complete
 resolution, markers and artifact information.
+
+The active Django bound is `>=6.1.4,<6.2`, with 6.1.4 locked.
+[F0.4-I3-R1](f0.4-i3-verification.md#c8-b--django-remediation) records the
+approved targeted update, new input hashes and locked audit results.
 
 ## Security and maintenance
 
