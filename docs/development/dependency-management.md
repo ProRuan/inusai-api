@@ -46,9 +46,10 @@ Keep environments separate and excluded from Git.
 The verified container environment is `/opt/venv`, outside the `/app`
 source bind mount. [F0.4-I2](f0.4-i2-verification.md) verified the image
 profiles; [F0.4-I3/R1](f0.4-i3-verification.md) verified the Compose
-infrastructure and rechecked the images on Linux AMD64. I4 still owns the
-developer workflow, I5 the mandatory scanner gate, F0.5 configured Django
-and RQ startup, and F0.8 CI.
+infrastructure and rechecked the images on Linux AMD64. Use the
+[Docker development guide](docker-development.md) for the developer workflow.
+I5 owns the mandatory scanner gate, F0.5 configured Django and RQ startup,
+and F0.8 CI.
 
 ## Installation profiles
 

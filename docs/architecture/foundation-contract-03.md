@@ -22,23 +22,23 @@ optional API host port override retains the loopback-only boundary.
 
 ### Infrastructure and image baseline
 
-| Service | Image | F0.4 execution |
-| --- | --- | --- |
-| `api` | Shared development image | One-off verification |
-| `worker` | Shared development image | One-off verification |
-| `db` | Official PostgreSQL image | Operational |
-| `redis` | Official Redis image | Operational |
+| Service  | Image                     | F0.4 execution       |
+| -------- | ------------------------- | -------------------- |
+| `api`    | Shared development image  | One-off verification |
+| `worker` | Shared development image  | One-off verification |
+| `db`     | Official PostgreSQL image | Operational          |
+| `redis`  | Official Redis image      | Operational          |
 
 The runtime verification target is not a fifth Compose service. Database
 and Redis data use independent named volumes. Application source is supplied
 by a host bind mount. Full Django and RQ startup belongs to F0.5.
 
-| Component | Conditional image tag |
-| --- | --- |
-| Python | `python:3.14.10-slim-trixie` |
-| uv | `ghcr.io/astral-sh/uv:0.13.11` |
-| PostgreSQL | `postgres:18.7-trixie` |
-| Redis | `redis:8.10.3-trixie` |
+| Component  | Conditional image tag          |
+| ---------- | ------------------------------ |
+| Python     | `python:3.14.10-slim-trixie`   |
+| uv         | `ghcr.io/astral-sh/uv:0.13.11` |
+| PostgreSQL | `postgres:18.7-trixie`         |
+| Redis      | `redis:8.10.3-trixie`          |
 
 The [I1 image evidence](../development/f0.4-i1-prerequisites.md#image-references)
 records verified multi-platform index and platform digests. For the active
@@ -52,33 +52,33 @@ upgrades require a dedicated milestone.
 
 ### Dockerfile and dependency profiles
 
-| Property | Contract |
-| --- | --- |
-| Dockerfile | `docker/django/Dockerfile` |
-| Build context | Repository root |
-| Context exclusions | `.dockerignore` |
-| Shared stage | `base` |
-| Development target | `development` |
-| Runtime verification target | `runtime` |
-| Target selection | Explicit |
-| Custom entrypoint | Deferred |
+| Property                    | Contract                   |
+| --------------------------- | -------------------------- |
+| Dockerfile                  | `docker/django/Dockerfile` |
+| Build context               | Repository root            |
+| Context exclusions          | `.dockerignore`            |
+| Shared stage                | `base`                     |
+| Development target          | `development`              |
+| Runtime verification target | `runtime`                  |
+| Target selection            | Explicit                   |
+| Custom entrypoint           | Deferred                   |
 
 Both profile stages inherit independently from `base`, which contains no
 installed application dependency profile. The runtime target never inherits
 development dependency layers. The development image is shared by API and
 worker. The runtime target is not a production deployment image.
 
-| Configuration | Value |
-| --- | --- |
-| Python | `3.14.10` |
-| uv | `0.13.11` |
-| `UV_PYTHON_DOWNLOADS` | `never` |
-| `UV_PYTHON_PREFERENCE` | `only-system` |
-| `UV_PROJECT_ENVIRONMENT` | `/opt/venv` |
-| `VIRTUAL_ENV` | `/opt/venv` |
-| `UV_LINK_MODE` | `copy` |
-| `PYTHONDONTWRITEBYTECODE` | `1` |
-| PATH | `/opt/venv/bin` first |
+| Configuration             | Value                 |
+| ------------------------- | --------------------- |
+| Python                    | `3.14.10`             |
+| uv                        | `0.13.11`             |
+| `UV_PYTHON_DOWNLOADS`     | `never`               |
+| `UV_PYTHON_PREFERENCE`    | `only-system`         |
+| `UV_PROJECT_ENVIRONMENT`  | `/opt/venv`           |
+| `VIRTUAL_ENV`             | `/opt/venv`           |
+| `UV_LINK_MODE`            | `copy`                |
+| `PYTHONDONTWRITEBYTECODE` | `1`                   |
+| PATH                      | `/opt/venv/bin` first |
 
 Development synchronization:
 
@@ -106,21 +106,21 @@ No persistent virtual environment volume is permitted.
 
 ### Identity, filesystem and security
 
-| Property | Contract |
-| --- | --- |
-| User and group | `inusai` |
-| Default UID/GID | `1000` / `1000` |
-| Build arguments | `APP_UID`, `APP_GID` |
-| Home | `/home/inusai` |
-| Administrative privileges | None |
+| Property                  | Contract             |
+| ------------------------- | -------------------- |
+| User and group            | `inusai`             |
+| Default UID/GID           | `1000` / `1000`      |
+| Build arguments           | `APP_UID`, `APP_GID` |
+| Home                      | `/home/inusai`       |
+| Administrative privileges | None                 |
 
-| Path | Access and responsibility |
-| --- | --- |
-| `/app` | Host-managed read-write development source |
-| `/opt/venv` | Root-owned; application read/execute only |
-| `/usr/local/bin` | System-managed Python and uv executables |
-| `/home/inusai` | Application-owned writable user state |
-| `/tmp` | Standard writable temporary directory |
+| Path             | Access and responsibility                  |
+| ---------------- | ------------------------------------------ |
+| `/app`           | Host-managed read-write development source |
+| `/opt/venv`      | Root-owned; application read/execute only  |
+| `/usr/local/bin` | System-managed Python and uv executables   |
+| `/home/inusai`   | Application-owned writable user state      |
+| `/tmp`           | Standard writable temporary directory      |
 
 Persist source on the host and database/Redis data in named volumes. Keep
 installed dependencies in image layers, user home and temporary state in
@@ -148,22 +148,22 @@ caches, including ownership and independence of installed files.
 
 ### Compose organization
 
-| Property | Contract |
-| --- | --- |
-| File | `compose.dev.yml` |
-| Default project name | `inusai-api-dev` |
-| Shared extension | `x-app-common` |
-| Shared local image | `inusai-api-dev:development` by default |
+| Property             | Contract                                         |
+| -------------------- | ------------------------------------------------ |
+| File                 | `compose.dev.yml`                                |
+| Default project name | `inusai-api-dev`                                 |
+| Shared extension     | `x-app-common`                                   |
+| Shared local image   | `inusai-api-dev:development` by default          |
 | Runtime verification | Distinct `runtime` tag; outside Compose services |
-| Application profile | `app` (temporary during F0.4) |
-| Default services | `db`, `redis` |
-| One-off verification | `api`, `worker` |
-| Build context | Repository root |
-| Dockerfile | `docker/django/Dockerfile` |
-| Build target | `development` |
-| Build arguments | `APP_UID`, `APP_GID`, default 1000 each |
-| Source mount | Repository root to `/app`, read-write |
-| Volumes | `postgres_data`, `redis_data` |
+| Application profile  | `app` (temporary during F0.4)                    |
+| Default services     | `db`, `redis`                                    |
+| One-off verification | `api`, `worker`                                  |
+| Build context        | Repository root                                  |
+| Dockerfile           | `docker/django/Dockerfile`                       |
+| Build target         | `development`                                    |
+| Build arguments      | `APP_UID`, `APP_GID`, default 1000 each          |
+| Source mount         | Repository root to `/app`, read-write            |
+| Volumes              | `postgres_data`, `redis_data`                    |
 
 Derive the shared local image name from the effective project name. Use
 explicit local builds and prevent external pulls of the application image.
@@ -171,6 +171,14 @@ Verify that the documented workflow builds once for both services; shared
 image references alone do not prove this. Avoid deeply nested anchors and
 inspect effective YAML merging. Changing project names changes resource
 namespaces, including persistent volumes.
+
+Keep the writable source bind in long syntax with
+`bind.create_host_path: false`. Under
+[C10-B](../development/f0.4-i1-prerequisites.md#c10-b--host-side-bind-source-validation),
+the supported local application workflow also resolves the effective
+`/app` source and rejects unresolved, missing or non-directory paths
+on the host before container creation. Direct Docker calls bypass this
+check; validation does not eliminate a check-to-use race.
 
 The `app` profile prevents default application startup but is not an access
 control boundary. Explicit targeting may activate profiled services. Use
@@ -181,20 +189,20 @@ No custom entrypoint, automatic dependency sync or migrations on startup.
 
 ### Configuration and secrets
 
-| Variable | Consumer | Policy |
-| --- | --- | --- |
-| `DJANGO_SETTINGS_MODULE` | API, worker | Explicit development setting |
-| `DJANGO_SECRET_KEY` | API, worker | Required, no secret fallback |
-| `DJANGO_ALLOWED_HOSTS` | API, worker | Safe development default permitted |
-| `DJANGO_LOG_LEVEL` | API, worker | Default `INFO` |
-| `DATABASE_URL` | API, worker | Required complete URL |
-| `REDIS_URL` | API, worker | Required complete URL |
-| `POSTGRES_DB` | PostgreSQL | Required; template name `inusai` |
-| `POSTGRES_USER` | PostgreSQL | Required; template role `inusai` |
-| `POSTGRES_PASSWORD` | PostgreSQL | Required, no password fallback |
-| `APP_UID` | Build | Default `1000` |
-| `APP_GID` | Build | Default `1000` |
-| `API_HOST_PORT` | Compose | Default `8000` |
+| Variable                 | Consumer    | Policy                             |
+| ------------------------ | ----------- | ---------------------------------- |
+| `DJANGO_SETTINGS_MODULE` | API, worker | Explicit development setting       |
+| `DJANGO_SECRET_KEY`      | API, worker | Required, no secret fallback       |
+| `DJANGO_ALLOWED_HOSTS`   | API, worker | Safe development default permitted |
+| `DJANGO_LOG_LEVEL`       | API, worker | Default `INFO`                     |
+| `DATABASE_URL`           | API, worker | Required complete URL              |
+| `REDIS_URL`              | API, worker | Required complete URL              |
+| `POSTGRES_DB`            | PostgreSQL  | Required; template name `inusai`   |
+| `POSTGRES_USER`          | PostgreSQL  | Required; template role `inusai`   |
+| `POSTGRES_PASSWORD`      | PostgreSQL  | Required, no password fallback     |
+| `APP_UID`                | Build       | Default `1000`                     |
+| `APP_GID`                | Build       | Default `1000`                     |
+| `API_HOST_PORT`          | Compose     | Default `8000`                     |
 
 Use explicit `--env-file` selection in documented workflows. Host shell
 variables can override file interpolation values. Compose may interpolate
@@ -229,16 +237,16 @@ reset persistent volumes to reconcile configuration.
 
 ### Networking
 
-| Property | Contract |
-| --- | --- |
-| Network | Project-scoped default bridge |
-| API container interface | `0.0.0.0:8000` |
-| API host publication | `127.0.0.1:8000` by default |
-| API host port override | `API_HOST_PORT` |
-| PostgreSQL | `db:5432`, no published port |
-| Redis | `redis:6379`, no published port |
-| Worker | No published port |
-| Outbound connectivity | Standard bridge behavior |
+| Property                | Contract                        |
+| ----------------------- | ------------------------------- |
+| Network                 | Project-scoped default bridge   |
+| API container interface | `0.0.0.0:8000`                  |
+| API host publication    | `127.0.0.1:8000` by default     |
+| API host port override  | `API_HOST_PORT`                 |
+| PostgreSQL              | `db:5432`, no published port    |
+| Redis                   | `redis:6379`, no published port |
+| Worker                  | No published port               |
+| Outbound connectivity   | Standard bridge behavior        |
 
 No fixed IP addresses, external shared networks, host networking or
 redundant exposure declarations. Independent projects use different
@@ -250,17 +258,17 @@ remain deferred. Actual HTTP connectivity is an F0.5 requirement.
 
 ### PostgreSQL
 
-| Property | Contract |
-| --- | --- |
-| Conditional image | `postgres:18.7-trixie` plus verified index digest |
-| Volume | `postgres_data` |
-| Mount destination | `/var/lib/postgresql` |
-| Expected PGDATA | `/var/lib/postgresql/18/docker` |
-| Database and role | `inusai` (template names) |
-| Encoding | UTF-8 |
-| Time zone | UTC |
-| Locale | Official baseline, verified and documented |
-| TCP authentication | Password-based; intended SCRAM-SHA-256 |
+| Property           | Contract                                          |
+| ------------------ | ------------------------------------------------- |
+| Conditional image  | `postgres:18.7-trixie` plus verified index digest |
+| Volume             | `postgres_data`                                   |
+| Mount destination  | `/var/lib/postgresql`                             |
+| Expected PGDATA    | `/var/lib/postgresql/18/docker`                   |
+| Database and role  | `inusai` (template names)                         |
+| Encoding           | UTF-8                                             |
+| Time zone          | UTC                                               |
+| Locale             | Official baseline, verified and documented        |
+| TCP authentication | Password-based; intended SCRAM-SHA-256            |
 
 Preserve official initialization, entrypoint and storage layout. Verify
 actual PGDATA, locale, collation provider and authentication rules. The
@@ -272,18 +280,18 @@ extensions without justification. Migrations remain explicit from F0.5.
 
 ### Redis
 
-| Property | Contract |
-| --- | --- |
-| Conditional image | `redis:8.10.3-trixie` plus verified index digest |
-| Volume | `redis_data` |
-| Mount destination | `/data` |
-| `appendonly` | `yes` |
-| `appendfsync` | `everysec` |
-| RDB schedule and AOF rewriting | Verified official defaults |
-| `maxmemory-policy` | `noeviction` |
-| Memory limit | No explicit initial project-specific limit |
-| Logical databases | 0 development; 1 testing |
-| Authentication | Not required for isolated local development |
+| Property                       | Contract                                         |
+| ------------------------------ | ------------------------------------------------ |
+| Conditional image              | `redis:8.10.3-trixie` plus verified index digest |
+| Volume                         | `redis_data`                                     |
+| Mount destination              | `/data`                                          |
+| `appendonly`                   | `yes`                                            |
+| `appendfsync`                  | `everysec`                                       |
+| RDB schedule and AOF rewriting | Verified official defaults                       |
+| `maxmemory-policy`             | `noeviction`                                     |
+| Memory limit                   | No explicit initial project-specific limit       |
+| Logical databases              | 0 development; 1 testing                         |
+| Authentication                 | Not required for isolated local development      |
 
 Use minimal explicit startup options and preserve official entrypoint.
 Verify bind and protected-mode behavior; do not weaken protection as an
@@ -297,18 +305,18 @@ same volume is not an independent backup.
 
 ### Health and lifecycle
 
-| Property | API | Worker | PostgreSQL | Redis |
-| --- | --- | --- | --- | --- |
-| Default F0.4 activation | No | No | Yes | Yes |
-| Health check | Deferred | Deferred | `pg_isready` TCP | `PING` / `PONG` |
-| Interval | -- | -- | 5s | 5s |
-| Timeout | -- | -- | 3s | 3s |
-| Retries | -- | -- | 5 | 5 |
-| Start period | -- | -- | 30s | 10s |
-| Healthy dependencies | DB, Redis | DB, Redis | None | None |
-| Restart policy | `no` | `no` | `no` | `no` |
-| Lightweight init | Yes | Yes | Official behavior | Official behavior |
-| Stop grace period | 15s | 60s | 60s | 30s |
+| Property                | API       | Worker    | PostgreSQL        | Redis             |
+| ----------------------- | --------- | --------- | ----------------- | ----------------- |
+| Default F0.4 activation | No        | No        | Yes               | Yes               |
+| Health check            | Deferred  | Deferred  | `pg_isready` TCP  | `PING` / `PONG`   |
+| Interval                | --        | --        | 5s                | 5s                |
+| Timeout                 | --        | --        | 3s                | 3s                |
+| Retries                 | --        | --        | 5                 | 5                 |
+| Start period            | --        | --        | 30s               | 10s               |
+| Healthy dependencies    | DB, Redis | DB, Redis | None              | None              |
+| Restart policy          | `no`      | `no`      | `no`              | `no`              |
+| Lightweight init        | Yes       | Yes       | Official behavior | Official behavior |
+| Stop grace period       | 15s       | 60s       | 60s               | 30s               |
 
 Use native Compose readiness waiting with an initial 120-second timeout.
 Health timing is an accepted initial baseline, not a measured guarantee.
@@ -341,13 +349,13 @@ Document manual PostgreSQL export and restore, Redis persistence-file
 considerations and data protection before destructive operations. Live
 volume copying is not automatically a consistent backup.
 
-| Operation | Containers | Images | Named volumes |
-| --- | --- | --- | --- |
-| Stop or restart | Retained | Retained | Retained |
-| Recreate | Replaced | Reused | Retained |
-| Rebuild | Unchanged until recreation | Rebuilt | Retained |
-| Normal teardown | Removed | Retained | Retained |
-| Explicit data reset | As required | Retained | Selected volume removed |
+| Operation           | Containers                 | Images   | Named volumes           |
+| ------------------- | -------------------------- | -------- | ----------------------- |
+| Stop or restart     | Retained                   | Retained | Retained                |
+| Recreate            | Replaced                   | Reused   | Retained                |
+| Rebuild             | Unchanged until recreation | Rebuilt  | Retained                |
+| Normal teardown     | Removed                    | Retained | Retained                |
+| Explicit data reset | As required                | Retained | Selected volume removed |
 
 Destructive resets require explicit authorization, correct project identity
 and clear consequences. PostgreSQL and Redis resets must be independently
@@ -363,16 +371,16 @@ Do not overwrite existing configuration, mutate Git or delete data during
 setup. Git, Docker, Compose and BuildKit are required host tools; Python,
 uv and IDE tooling are optional. Host execution is not authoritative.
 
-| Change | Action |
-| --- | --- |
-| Source or documentation | No dependency image rebuild |
-| Dependency manifests or lockfile | Rebuild affected targets |
-| Python version | Coordinated version review and rebuild |
-| Dockerfile | Rebuild affected targets |
-| APP_UID / APP_GID | Rebuild and recreate |
-| Runtime environment | Recreate affected containers |
-| Compose configuration | Recreate as needed |
-| Approved infrastructure image | Retrieve and recreate |
+| Change                           | Action                                 |
+| -------------------------------- | -------------------------------------- |
+| Source or documentation          | No dependency image rebuild            |
+| Dependency manifests or lockfile | Rebuild affected targets               |
+| Python version                   | Coordinated version review and rebuild |
+| Dockerfile                       | Rebuild affected targets               |
+| APP_UID / APP_GID                | Rebuild and recreate                   |
+| Runtime environment              | Recreate affected containers           |
+| Compose configuration            | Recreate as needed                     |
+| Approved infrastructure image    | Retrieve and recreate                  |
 
 Source visibility is not process reload. Django autoreload and RQ reload
 behavior belong to F0.5. Execute installed tools directly; no startup
@@ -380,14 +388,14 @@ synchronization. Quality-tool configuration remains F0.6.
 
 ### Dependency fingerprint
 
-| Property | Contract |
-| --- | --- |
-| Algorithm | SHA-256 |
-| Inputs | `pyproject.toml`, `uv.lock`, `.python-version` |
-| Metadata | Profile, actual Python and uv versions |
-| Storage | Protected image filesystem outside `/app` |
+| Property   | Contract                                        |
+| ---------- | ----------------------------------------------- |
+| Algorithm  | SHA-256                                         |
+| Inputs     | `pyproject.toml`, `uv.lock`, `.python-version`  |
+| Metadata   | Profile, actual Python and uv versions          |
+| Storage    | Protected image filesystem outside `/app`       |
 | Comparison | Explicit read-only operation; no network needed |
-| Mismatch | Nonzero exit and actionable rebuild instruction |
+| Mismatch   | Nonzero exit and actionable rebuild instruction |
 
 Use deterministic ordering and unambiguous file boundaries. Matching
 fingerprints do not prove installed package integrity or current base
@@ -443,13 +451,13 @@ verify and run standalone Trivy, and establish database readiness before
 scanning all four approved upstream images and both application targets.
 Complete mandatory security verification before I6 acceptance.
 
-| Image finding | Acceptance policy |
-| --- | --- |
+| Image finding    | Acceptance policy                               |
+| ---------------- | ----------------------------------------------- |
 | Critical or high | Blocking unless resolved or explicitly approved |
-| Medium | Document review and remediation assessment |
-| Low | Record; normally non-blocking |
-| Unknown | Assess before classification |
-| Scanner failure | Mandatory verification incomplete |
+| Medium           | Document review and remediation assessment      |
+| Low              | Record; normally non-blocking                   |
+| Unknown          | Assess before classification                    |
+| Scanner failure  | Mandatory verification incomplete               |
 
 Native uv audits remain mandatory for both locked profiles under the
 existing F0.3 policy. Do not weaken that policy with image severity filters.
@@ -481,16 +489,16 @@ source/configuration copies when needed. Project names alone do not isolate
 host paths or ports. Do not overwrite developer `.env`, change the normal
 lockfile or remove existing volumes. Cleanup must be authorized and scoped.
 
-| Layer | Scope |
-| --- | --- |
-| V1 | Static configuration and architecture compliance |
-| V2 | Supply-chain identity and security |
-| V3 | Builds, both profiles, lockfile and caches |
-| V4 | Execution, permissions, tools and fingerprints |
-| V5 | Infrastructure health, authentication and persistence |
-| V6 | Lifecycle, shutdown, recreation and recovery |
-| V7 | Documented workflows and diagnostics |
-| V8 | Evidence and final acceptance |
+| Layer | Scope                                                 |
+| ----- | ----------------------------------------------------- |
+| V1    | Static configuration and architecture compliance      |
+| V2    | Supply-chain identity and security                    |
+| V3    | Builds, both profiles, lockfile and caches            |
+| V4    | Execution, permissions, tools and fingerprints        |
+| V5    | Infrastructure health, authentication and persistence |
+| V6    | Lifecycle, shutdown, recreation and recovery          |
+| V7    | Documented workflows and diagnostics                  |
+| V8    | Evidence and final acceptance                         |
 
 Record stable verification ID, requirement, environment, operation,
 expected and actual results, status and limitations. Redact secrets; do not
@@ -534,10 +542,10 @@ prerequisite evidence for completed I1 work and the C5-B deferral.
 - [ ] Verify exact installed Linux package sets using applicable markers.
 - [ ] Verify dependency metadata, runtime imports and psycopg binary backend.
 - [ ] Verify development tools are present in development and dev-only
-  packages are absent from runtime.
+      packages are absent from runtime.
 - [ ] Execute native uv locked audits for both profiles under F0.3 policy.
 - [ ] Retain the C3-B GHSA-vjvj-3m3f-fgmm evidence and review current uv
-  advisories independently of native package audits.
+      advisories independently of native package audits.
 - [ ] Verify normal execution without package registry access.
 
 Audit commands retained from F0.3:
@@ -564,6 +572,10 @@ Previously verified Windows package counts are not assumed for Linux.
 - [ ] Verify application writes to `/opt/venv` are denied.
 - [ ] Verify writable home and temporary directories.
 - [ ] Verify bind-mount read, write, deletion and host accessibility.
+- [ ] Verify host-side bind validation accepts existing directories and
+      rejects unresolved, missing and non-directory sources before container
+      creation. Retain the native Windows missing-path failure as evidence,
+      not as a passing native test.
 - [ ] Verify no unintended host ownership changes.
 - [ ] Verify application privilege restrictions and build cache permissions.
 - [ ] Verify persistence boundaries across container replacement.

@@ -114,9 +114,12 @@
   Commit. Keep architectural decisions human-led and milestones small and
   explicitly scoped.
 - For every scoped implementation task and revision, write a concise
-  Markdown report to `private/codex/<milestone>/<task>-response.md`.
-  Use lowercase identifiers, for example `f0.4-i2-response.md`. Preserve
-  existing prompts and reports. If the target exists, report the collision
+  Markdown report named `<task>-response.md`. Store new prompts and reports
+  in `private/codex/<milestone>/records/`. Use lowercase milestone and task
+  identifiers, including revision suffixes. Preserve existing prompts and
+  reports at their legacy paths unless the owner explicitly approves a
+  migration that preserves bytes and resolves dependencies without
+  breaking references. If a target exists, report the collision
   and ask for guidance instead of replacing it.
 - Record the date, task, branch, baseline commit, status, implementation,
   changed files, verification commands and outcomes, relevant architecture
@@ -125,9 +128,15 @@
   failed, blocked, deferred and unexecuted checks. Include meaningful
   evidence, not full transcripts, repeated updates or unnecessary raw
   logs. Redact secrets and credentials.
-- Keep private records Git-ignored and exclude them from Docker build
-  contexts when those contexts are implemented. Keep authoritative
-  decisions and durable evidence in approved tracked documentation.
+- Keep selected verification evidence in
+  `private/codex/<milestone>/evidence/<task>/` and disposable fixtures,
+  copied contexts and intermediate work in `private/tmp/<milestone>/<task>/`.
+  Keep downloaded tools and large external caches outside the repository.
+  Retain evidence selectively and report the location and purpose of retained
+  temporary resources. Do not relocate or delete existing resources without
+  human approval. Keep private artifacts Git-ignored and excluded from
+  Docker build contexts; never copy secrets into reports or inventories.
+  Keep authoritative decisions and durable evidence in tracked documentation.
   Provide a short chat summary and the exact report path, then stop for
   human review.
 - Use `main` as the permanent integration branch, lightweight purpose-based

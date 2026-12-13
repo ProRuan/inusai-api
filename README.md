@@ -11,8 +11,8 @@ platform and its learners.
 Inusai 2.0 is in the project foundation stage. The initial architecture and
 foundation contract have been approved, and repository initialization is
 complete. F0.3 is completed and accepted. The F0.4 Docker infrastructure
-design is accepted; infrastructure implementation remains pending.
-I1 documentation is closed; controlled local implementation awaits review.
+design and I4 technical implementation, including R1, are accepted.
+I5 security verification and I6 final acceptance remain pending.
 Application implementation remains planned.
 
 ## Engineering philosophy
@@ -26,7 +26,7 @@ deliver small milestones and measure before optimizing.
 The selected stack is Python, Django and Django REST Framework, backed by
 PostgreSQL, Redis and Django RQ. The architecture is an evolutionary modular
 monolith. The Python dependency foundation uses uv and includes pytest. Docker
-and Compose infrastructure is planned.
+and Compose provide controlled local development infrastructure.
 
 ## Development workflow
 
@@ -35,8 +35,9 @@ and verify the result, learn from it, and then commit. Work uses purpose-based
 branches, Conventional Commits and fast-forward-only integration into `main`.
 See [AGENTS.md](AGENTS.md) for engineering and collaboration conventions.
 
-For setup and maintenance, see the
-[dependency-management guide](docs/development/dependency-management.md).
+Start with the [Docker development guide](docs/development/docker-development.md).
+See [dependency management](docs/development/dependency-management.md) for
+locked dependency changes and auditing.
 
 ## Documentation
 
