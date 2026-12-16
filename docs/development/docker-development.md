@@ -247,8 +247,11 @@ c exec redis redis-cli -n 1 PING
 For a manual logical PostgreSQL export, use an unused container path and
 destination, then copy the custom-format archive with Compose `cp`. This is
 binary-safe even in Windows PowerShell, unlike redirecting native stdout.
-Keep dumps private and off the DB volume; verify and test restoration before
-relying on a dump.
+Store dumps and backups under `private/`, off the DB volume. Test restoration
+before relying on a dump. Git also ignores `*.dump` and `*.bak` at any depth,
+but not arbitrary SQL or compressed exports outside private storage. Ignore
+rules do not protect tracked files, prevent forced adds or restrict access
+through the writable source bind.
 
 Open a DB shell with `c exec db sh`, then run:
 

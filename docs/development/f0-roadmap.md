@@ -15,7 +15,7 @@ implementation or Codex prompts are included.
 | F0.1      | Foundation contract and compatibility    | Design approved                                         |
 | F0.2      | Repository and engineering documentation | Completed                                               |
 | F0.3      | Python and dependencies                  | Completed, accepted                                     |
-| F0.4      | Docker infrastructure                    | I4 technical implementation accepted; I5 and I6 pending |
+| F0.4      | Docker infrastructure                    | I4 accepted; I5 blocked on scanner trust; I6 pending    |
 | F0.5      | Django settings and minimal identity     | Pending                                                 |
 | F0.6      | Quality engineering                      | Pending                                                 |
 | F0.7      | Common HTTP infrastructure               | Pending                                                 |
@@ -60,8 +60,12 @@ in I5 before I6 acceptance.
 
 The [I2 application image foundation](f0.4-i2-verification.md) is accepted.
 I3, including R1/R2, is accepted. See [I3 evidence](f0.4-i3-verification.md).
-The owner accepted I4 including R1. R2 closes its documentation; see
-[I4 evidence](f0.4-i4-verification.md). I5 and I6 remain pending.
+The owner accepted [I4](f0.4-i4-verification.md) including R1-R3.
+C14 backup exclusions and R2.1 planning are accepted.
+The owner accepted the [initial Cosign signature](f0.4-i5-initial-trust.md)
+under C15-E5-B. [C18-E1-B](f0.4-i5-suspension.md) suspends R2.2.2
+pending an eligible official Cosign release and fresh approval. I5 is
+blocked; R2.2.3 database readiness and six scans, then I6, remain pending.
 
 Verify official image tags, build shared non-root app image, configure
 compose.dev.yml with api/worker/db/redis, /app bind mount, /opt/venv, volumes,

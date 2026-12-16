@@ -37,6 +37,11 @@ development documents describe the sequence of work.
   operations and data handling.
 - [F0.4-I4 verification](development/f0.4-i4-verification.md) records
   lifecycle and developer workflow checks.
+- [F0.4-I5 verification](development/f0.4-i5-verification.md) records
+  security checks and historical blockers. [Initial trust evidence](development/f0.4-i5-initial-trust.md)
+  distinguishes the accepted owner signature check from pending gates.
+- [I5 suspension and resumption](development/f0.4-i5-suspension.md)
+  records the owner security review and conditions for a replacement.
 - [Vision](vision.md) describes long-term product direction, not a binding
   feature contract.
 - [README](../README.md) and this index provide orientation and navigation.
@@ -50,8 +55,10 @@ report the conflict and request human clarification before acting.
 
 F0.1 design is approved, and F0.2 and F0.3 are completed and accepted.
 F0.4 architecture is accepted. I1 documentation is closed and I2 is
-accepted. I3, including R1/R2, and the I4 technical implementation,
-including R1, are accepted. I5 security verification and I6 final
-acceptance remain pending.
+accepted. I3 including R1/R2 and I4 including R1-R3 are accepted.
+C14 backup exclusions, R2.1 planning and the C15-E5-B owner-operated
+first signature are accepted. C18-E1-B suspends executable verification
+pending a suitable official Cosign release and fresh authorization.
+I5 remains blocked, six scans unknown and I6 pending.
 F0.5–F0.9 are pending. Historical status statements reflect when they
 were written.

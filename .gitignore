@@ -43,5 +43,9 @@ desktop.ini
 /tmp/
 /temp/
 
+# Database dumps and backups
+*.dump
+*.bak
+
 # Private files
 /private/
